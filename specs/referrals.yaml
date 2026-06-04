@@ -1,0 +1,1248 @@
+definitions:
+  handler.AdditionalInformationRequestResponse:
+    properties:
+      additionalInformation:
+        type: string
+      createdAt:
+        type: string
+      facilityId:
+        type: string
+      id:
+        type: string
+      referralId:
+        type: string
+      requestedBySub:
+        type: string
+      requestedByUsername:
+        type: string
+      title:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  handler.ErrorResponse:
+    properties:
+      error:
+        type: string
+      message:
+        type: string
+    type: object
+  handler.PaginatedAdditionalInformationRequestsResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.AdditionalInformationRequest'
+        type: array
+      pagination:
+        $ref: '#/definitions/utils.Pagination'
+    type: object
+  handler.PaginatedReferralHistoryResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.ReferralHistory'
+        type: array
+      pagination:
+        $ref: '#/definitions/utils.Pagination'
+    type: object
+  handler.PaginatedServiceOffersResponse:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/models.ReferralServiceOffer'
+        type: array
+      pagination:
+        $ref: '#/definitions/utils.Pagination'
+    type: object
+  handler.ReferralListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/models.Referral'
+        type: array
+      message:
+        type: string
+    type: object
+  handler.ReferralResponse:
+    properties:
+      acceptedAt:
+        type: string
+      acceptedByFacilityCode:
+        type: string
+      allowServiceOffers:
+        type: boolean
+      attachedProviderFacilityCode:
+        type: string
+      attachedProviderOrganizationId:
+        type: string
+      attachedServiceId:
+        type: string
+      attachedServiceRequestId:
+        type: string
+      clinicalSummary:
+        type: string
+      createdAt:
+        type: string
+      id:
+        type: string
+      metadata:
+        type: object
+      modeOfPayment:
+        type: string
+      notes:
+        type: string
+      originFacilityCode:
+        type: string
+      patient:
+        $ref: '#/definitions/models.Patient'
+      priority:
+        type: string
+      raisedBySub:
+        type: string
+      raisedByUsername:
+        type: string
+      reasonForReferral:
+        type: string
+      referralCode:
+        type: string
+      serviceOfferCounty:
+        type: integer
+      serviceOfferSubCounty:
+        type: string
+      serviceRequests:
+        items:
+          $ref: '#/definitions/models.ReferralServiceRequest'
+        type: array
+      serviceType:
+        type: string
+      status:
+        $ref: '#/definitions/models.ReferralStatus'
+      targetFacilityCode:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  handler.StatusResponse:
+    properties:
+      status:
+        type: string
+    type: object
+  models.AdditionalInformationRequest:
+    properties:
+      additionalInformation:
+        type: string
+      createdAt:
+        type: string
+      facilityId:
+        type: string
+      id:
+        type: string
+      referralId:
+        type: string
+      requestedBySub:
+        type: string
+      requestedByUsername:
+        type: string
+      title:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.Patient:
+    properties:
+      additionalNotes:
+        type: string
+      allergies:
+        type: string
+      createdAt:
+        type: string
+      dateOfBirth:
+        type: string
+      diagnosis:
+        type: string
+      fullName:
+        type: string
+      gender:
+        type: string
+      id:
+        type: string
+      referralId:
+        type: string
+      updatedAt:
+        type: string
+      vitalSummary:
+        type: string
+    type: object
+  models.Referral:
+    properties:
+      acceptedAt:
+        type: string
+      acceptedByFacilityCode:
+        type: string
+      allowServiceOffers:
+        type: boolean
+      attachedProviderFacilityCode:
+        type: string
+      attachedProviderOrganizationId:
+        type: string
+      attachedServiceId:
+        type: string
+      attachedServiceRequestId:
+        type: string
+      clinicalSummary:
+        type: string
+      createdAt:
+        type: string
+      id:
+        type: string
+      metadata:
+        type: object
+      modeOfPayment:
+        type: string
+      notes:
+        type: string
+      originFacilityCode:
+        type: string
+      patient:
+        $ref: '#/definitions/models.Patient'
+      priority:
+        type: string
+      raisedBySub:
+        type: string
+      raisedByUsername:
+        type: string
+      reasonForReferral:
+        type: string
+      referralCode:
+        type: string
+      serviceOfferCounty:
+        type: integer
+      serviceOfferSubCounty:
+        type: string
+      serviceRequests:
+        items:
+          $ref: '#/definitions/models.ReferralServiceRequest'
+        type: array
+      serviceType:
+        type: string
+      status:
+        $ref: '#/definitions/models.ReferralStatus'
+      targetFacilityCode:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.ReferralHistory:
+    properties:
+      action:
+        type: string
+      actorName:
+        type: string
+      actorSub:
+        type: string
+      createdAt:
+        type: string
+      description:
+        type: string
+      facilityCode:
+        type: string
+      id:
+        type: string
+      metadata:
+        type: object
+      referralId:
+        type: string
+    type: object
+  models.ReferralServiceOffer:
+    properties:
+      createdAt:
+        type: string
+      id:
+        type: string
+      providerFacilityCode:
+        type: string
+      providerOrganizationId:
+        type: string
+      referralId:
+        type: string
+      requestDetails:
+        type: string
+      serviceId:
+        type: string
+      status:
+        $ref: '#/definitions/models.ServiceOfferStatus'
+      submittedBySub:
+        type: string
+      submittedByUsername:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  models.ReferralServiceRequest:
+    properties:
+      active:
+        type: boolean
+      createdAt:
+        type: string
+      id:
+        type: string
+      lastStatusEventId:
+        type: string
+      providerFacilityCode:
+        type: string
+      providerOrganizationId:
+        type: string
+      referralId:
+        type: string
+      serviceId:
+        type: string
+      serviceRequestId:
+        type: string
+      source:
+        $ref: '#/definitions/models.ReferralServiceRequestSource'
+      status:
+        $ref: '#/definitions/models.ReferralServiceRequestStatus'
+      updatedAt:
+        type: string
+    type: object
+  models.ReferralServiceRequestSource:
+    enum:
+    - specific
+    - pool
+    type: string
+    x-enum-varnames:
+    - ReferralServiceRequestSourceSpecific
+    - ReferralServiceRequestSourcePool
+  models.ReferralServiceRequestStatus:
+    enum:
+    - pending
+    - accepted
+    - rejected
+    - completed
+    - cancelled
+    - terminated
+    type: string
+    x-enum-varnames:
+    - ReferralServiceRequestStatusPending
+    - ReferralServiceRequestStatusAccepted
+    - ReferralServiceRequestStatusRejected
+    - ReferralServiceRequestStatusCompleted
+    - ReferralServiceRequestStatusCancelled
+    - ReferralServiceRequestStatusTerminated
+  models.ReferralStatus:
+    enum:
+    - open
+    - pending_acceptance
+    - accepted
+    - rejected
+    - cancelled
+    - closed
+    type: string
+    x-enum-varnames:
+    - ReferralStatusOpen
+    - ReferralStatusPendingAcceptance
+    - ReferralStatusAccepted
+    - ReferralStatusRejected
+    - ReferralStatusCancelled
+    - ReferralStatusClosed
+  models.ServiceOfferStatus:
+    enum:
+    - pending
+    - accepted
+    - rejected
+    - withdrawn
+    type: string
+    x-enum-varnames:
+    - ServiceOfferStatusPending
+    - ServiceOfferStatusAccepted
+    - ServiceOfferStatusRejected
+    - ServiceOfferStatusWithdrawn
+  service.AcceptReferralInput:
+    properties:
+      facilityCode:
+        type: string
+      notes:
+        type: string
+    required:
+    - facilityCode
+    type: object
+  service.AssignServiceProviderInput:
+    properties:
+      neededBy:
+        type: string
+      requestDetails:
+        type: string
+      requestingOrganizationId:
+        type: string
+      serviceId:
+        type: string
+      serviceProviderOrganizationId:
+        type: string
+    required:
+    - requestingOrganizationId
+    - serviceId
+    - serviceProviderOrganizationId
+    type: object
+  service.CancelReferralInput:
+    properties:
+      reason:
+        type: string
+    required:
+    - reason
+    type: object
+  service.CreateAdditionalInformationRequestInput:
+    properties:
+      additionalInformation:
+        type: string
+      facilityId:
+        type: string
+      title:
+        type: string
+    required:
+    - additionalInformation
+    - facilityId
+    - title
+    type: object
+  service.CreateReferralInput:
+    properties:
+      allowServiceOffers:
+        type: boolean
+      clinicalSummary:
+        type: string
+      metadata:
+        additionalProperties: true
+        type: object
+      modeOfPayment:
+        type: string
+      neededBy:
+        type: string
+      notes:
+        type: string
+      originFacilityCode:
+        type: string
+      patient:
+        $ref: '#/definitions/service.PatientInput'
+      priority:
+        type: string
+      reasonForReferral:
+        type: string
+      requestDetails:
+        type: string
+      requestingOrganizationId:
+        type: string
+      serviceId:
+        type: string
+      serviceOfferCounty:
+        type: integer
+      serviceOfferSubCounty:
+        type: string
+      serviceProviderOrganizationId:
+        type: string
+      serviceType:
+        type: string
+      targetFacilityCode:
+        type: string
+    required:
+    - modeOfPayment
+    - patient
+    - priority
+    - reasonForReferral
+    - serviceType
+    type: object
+  service.PatientInput:
+    properties:
+      additionalNotes:
+        type: string
+      allergies:
+        type: string
+      dateOfBirth:
+        type: string
+      diagnosis:
+        type: string
+      fullName:
+        type: string
+      gender:
+        type: string
+      vitalSummary:
+        type: string
+    required:
+    - dateOfBirth
+    - fullName
+    - gender
+    type: object
+  service.PatientUpdateInput:
+    properties:
+      additionalNotes:
+        type: string
+      allergies:
+        type: string
+      dateOfBirth:
+        type: string
+      diagnosis:
+        type: string
+      fullName:
+        type: string
+      gender:
+        type: string
+      vitalSummary:
+        type: string
+    type: object
+  service.RejectDirectReferralInput:
+    properties:
+      facilityCode:
+        type: string
+      reason:
+        type: string
+    required:
+    - facilityCode
+    - reason
+    type: object
+  service.SubmitServiceOfferInput:
+    properties:
+      organizationId:
+        type: string
+      requestDetails:
+        type: string
+      serviceId:
+        type: string
+    required:
+    - organizationId
+    - serviceId
+    type: object
+  service.UpdateReferralInput:
+    properties:
+      clinicalSummary:
+        type: string
+      modeOfPayment:
+        type: string
+      notes:
+        type: string
+      patient:
+        $ref: '#/definitions/service.PatientUpdateInput'
+      priority:
+        type: string
+      reasonForReferral:
+        type: string
+      serviceOfferCounty:
+        type: integer
+      serviceOfferSubCounty:
+        type: string
+      serviceType:
+        type: string
+    type: object
+  utils.Pagination:
+    properties:
+      pageOffset:
+        type: integer
+      pageSize:
+        type: integer
+      total:
+        type: integer
+    type: object
+info:
+  contact: {}
+  description: Referral microservice secured by Amazon Cognito.
+  title: NRS Referrals API
+  version: 1.0.0
+paths:
+  /facilities/{facilityCode}/referrals:
+    get:
+      description: Returns referrals created by, targeted to, or accepted by a facility.
+      parameters:
+      - description: Facility code
+        in: path
+        name: facilityCode
+        required: true
+        type: string
+      - description: Referral status filter
+        in: query
+        name: status
+        type: string
+      - description: origin, target, or accepted
+        in: query
+        name: role
+        type: string
+      - description: Page size
+        in: query
+        name: limit
+        type: integer
+      - description: Page offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.ReferralListResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get facility referrals
+      tags:
+      - facilities
+  /facilities/{facilityCode}/referrals/intake:
+    get:
+      description: Returns direct referrals sent to a facility that are awaiting acceptance
+        or rejection.
+      parameters:
+      - description: Facility code
+        in: path
+        name: facilityCode
+        required: true
+        type: string
+      - description: Page size
+        in: query
+        name: limit
+        type: integer
+      - description: Page offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.ReferralListResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List direct referrals pending acceptance
+      tags:
+      - facilities
+  /healthz:
+    get:
+      description: Returns service health status.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StatusResponse'
+      summary: Health check
+      tags:
+      - health
+  /readyz:
+    get:
+      description: Returns readiness status after checking database connectivity.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.StatusResponse'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/handler.StatusResponse'
+      summary: Readiness check
+      tags:
+      - health
+  /referrals:
+    post:
+      consumes:
+      - application/json
+      description: Creates a new referral. When targetFacilityCode is omitted, the
+        referral is published to the pool; when provided, it is raised directly to
+        that facility.
+      parameters:
+      - description: Referral payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/service.CreateReferralInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/handler.ReferralResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Create referral
+      tags:
+      - referrals
+  /referrals/{referralCode}:
+    get:
+      description: Returns a single referral using its referral code.
+      parameters:
+      - description: Referral code
+        in: path
+        name: referralCode
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.ReferralResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get referral by code
+      tags:
+      - referrals
+    patch:
+      consumes:
+      - application/json
+      description: Updates mutable fields of an open or accepted referral. Only the
+        origin facility may update. All fields are optional; omit a field to leave
+        it unchanged.
+      parameters:
+      - description: Referral code
+        in: path
+        name: referralCode
+        required: true
+        type: string
+      - description: Fields to update
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/service.UpdateReferralInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.ReferralResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Update referral
+      tags:
+      - referrals
+  /referrals/{referralCode}/accept:
+    post:
+      consumes:
+      - application/json
+      description: Accepts an open referral for a facility and removes it from the
+        pool.
+      parameters:
+      - description: Referral code
+        in: path
+        name: referralCode
+        required: true
+        type: string
+      - description: Accept referral payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/service.AcceptReferralInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.ReferralResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Accept referral
+      tags:
+      - referrals
+  /referrals/{referralCode}/cancel:
+    post:
+      consumes:
+      - application/json
+      description: Cancels an open or accepted referral and terminates any active
+        service requests. Only the origin facility may cancel.
+      parameters:
+      - description: Referral code
+        in: path
+        name: referralCode
+        required: true
+        type: string
+      - description: Cancellation payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/service.CancelReferralInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.ReferralResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Cancel referral
+      tags:
+      - referrals
+  /referrals/{referralCode}/history:
+    get:
+      description: Returns audit history entries for a referral.
+      parameters:
+      - description: Referral code
+        in: path
+        name: referralCode
+        required: true
+        type: string
+      - default: 20
+        description: Page size
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: Page offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.PaginatedReferralHistoryResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Get referral history
+      tags:
+      - referrals
+  /referrals/{referralCode}/reject:
+    post:
+      consumes:
+      - application/json
+      description: Rejects a direct referral that is pending acceptance. Only the
+        target facility may reject.
+      parameters:
+      - description: Referral code
+        in: path
+        name: referralCode
+        required: true
+        type: string
+      - description: Rejection payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/service.RejectDirectReferralInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.ReferralResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Reject a direct referral
+      tags:
+      - referrals
+  /referrals/{referralCode}/service-offers:
+    get:
+      description: Returns all service offers submitted by providers for a referral.
+        Only the origin facility may call this.
+      parameters:
+      - description: Referral code
+        in: path
+        name: referralCode
+        required: true
+        type: string
+      - default: 20
+        description: Page size
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: Page offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.PaginatedServiceOffersResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List service offers for a referral
+      tags:
+      - referrals
+    post:
+      consumes:
+      - application/json
+      description: Allows a service provider to express interest in fulfilling a referral
+        from the pool. Only available when allowServiceOffers is true. The origin
+        facility can review offers via GET /referrals/{referralCode}/service-offers.
+      parameters:
+      - description: Referral code
+        in: path
+        name: referralCode
+        required: true
+        type: string
+      - description: Service offer payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/service.SubmitServiceOfferInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/models.ReferralServiceOffer'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Submit a service offer for a referral
+      tags:
+      - referrals
+  /referrals/{referralCode}/service-providers:
+    post:
+      consumes:
+      - application/json
+      description: Creates a service request with the specified provider and links
+        it to the referral. Only the origin facility may assign. Duplicate active
+        requests for the same service+provider are rejected.
+      parameters:
+      - description: Referral code
+        in: path
+        name: referralCode
+        required: true
+        type: string
+      - description: Service provider assignment payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/service.AssignServiceProviderInput'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.ReferralResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Assign a service provider to a referral
+      tags:
+      - referrals
+  /referrals/{referralCode}/summary/stream:
+    get:
+      description: Opens a Server-Sent Events stream that emits an OpenAI-generated
+        referral summary incrementally.
+      parameters:
+      - description: Referral code
+        in: path
+        name: referralCode
+        required: true
+        type: string
+      produces:
+      - text/event-stream
+      responses:
+        "200":
+          description: SSE stream
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Stream referral summary
+      tags:
+      - referrals
+  /referrals/by-id/{referralId}/information-requests:
+    get:
+      description: Returns additional information requests for a referral.
+      parameters:
+      - description: Referral ID
+        in: path
+        name: referralId
+        required: true
+        type: string
+      - default: 20
+        description: Page size
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: Page offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.PaginatedAdditionalInformationRequestsResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List additional information requests
+      tags:
+      - referrals
+    post:
+      consumes:
+      - application/json
+      description: Creates an additional information request for a referral and notifies
+        the target facility.
+      parameters:
+      - description: Referral ID
+        in: path
+        name: referralId
+        required: true
+        type: string
+      - description: Additional information request payload
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/service.CreateAdditionalInformationRequestInput'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/handler.AdditionalInformationRequestResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Request additional referral information
+      tags:
+      - referrals
+  /referrals/pool:
+    get:
+      description: Returns referrals currently available in the referral pool.
+      parameters:
+      - description: Service type filter (legacy alias)
+        in: query
+        name: service_type
+        type: string
+      - description: Partial service type filter
+        in: query
+        name: service
+        type: string
+      - description: Partial patient name filter
+        in: query
+        name: patient_name
+        type: string
+      - description: Partial origin facility filter
+        in: query
+        name: origin_facility
+        type: string
+      - description: Hybrid search query
+        in: query
+        name: q
+        type: string
+      - description: Page size
+        in: query
+        name: limit
+        type: integer
+      - description: Page offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/handler.ReferralListResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List open referrals
+      tags:
+      - referrals
+securityDefinitions:
+  BearerAuth:
+    description: Use a valid Cognito access token in the format Bearer {token}.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

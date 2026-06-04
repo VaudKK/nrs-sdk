@@ -1,0 +1,1194 @@
+basePath: /api/v1
+definitions:
+  api.createOrganizationRequest:
+    properties:
+      county:
+        type: integer
+      facility_code:
+        type: string
+      lat:
+        type: number
+      level:
+        type: integer
+      lng:
+        type: number
+      name:
+        type: string
+      organization_type:
+        enum:
+        - facility
+        - service
+        type: string
+      ownership_type:
+        enum:
+        - public
+        - private
+        - faith_based
+        type: string
+      sub_county:
+        type: string
+      supported_insurers:
+        items:
+          type: string
+        type: array
+      transport_available:
+        type: boolean
+      ward:
+        type: string
+    required:
+    - name
+    - organization_type
+    type: object
+  api.createServiceRequest:
+    properties:
+      availability:
+        enum:
+        - available
+        - limited
+        - unavailable
+        type: string
+      notes:
+        type: string
+      service_name:
+        type: string
+      service_type:
+        type: string
+    required:
+    - availability
+    - service_name
+    type: object
+  api.createServiceRequestMessageRequest:
+    properties:
+      body:
+        type: string
+      currency:
+        type: string
+      message_type:
+        enum:
+        - comment
+        - clarification
+        - bid
+        - answer
+        type: string
+      proposed_amount:
+        type: number
+      sender_organization_id:
+        type: string
+    required:
+    - body
+    - message_type
+    - sender_organization_id
+    type: object
+  api.createServiceRequestRequest:
+    properties:
+      needed_by:
+        type: string
+      priority:
+        enum:
+        - low
+        - normal
+        - high
+        - urgent
+        type: string
+      provider_organization_id:
+        type: string
+      referral_code:
+        type: string
+      referral_id:
+        type: string
+      request_details:
+        type: string
+      requesting_organization_id:
+        type: string
+      service_id:
+        type: string
+    required:
+    - provider_organization_id
+    - request_details
+    - requesting_organization_id
+    - service_id
+    type: object
+  api.facilityCodeValidationResponse:
+    properties:
+      facilityId:
+        type: string
+      valid:
+        type: boolean
+    type: object
+  api.reviewOrganizationVerificationRequest:
+    properties:
+      decision:
+        enum:
+        - verified
+        - rejected
+        type: string
+      reason:
+        type: string
+    required:
+    - decision
+    - reason
+    type: object
+  api.updateOrganizationRequest:
+    properties:
+      county:
+        type: integer
+      facility_code:
+        type: string
+      lat:
+        type: number
+      level:
+        type: integer
+      lng:
+        type: number
+      name:
+        type: string
+      organization_type:
+        enum:
+        - facility
+        - service
+        type: string
+      ownership_type:
+        enum:
+        - public
+        - private
+        - faith_based
+        type: string
+      sub_county:
+        type: string
+      supported_insurers:
+        items:
+          type: string
+        type: array
+      transport_available:
+        type: boolean
+      ward:
+        type: string
+    required:
+    - name
+    - organization_type
+    type: object
+  api.updateServiceRequest:
+    properties:
+      availability:
+        enum:
+        - available
+        - limited
+        - unavailable
+        type: string
+      notes:
+        type: string
+      service_name:
+        type: string
+      service_type:
+        type: string
+    required:
+    - availability
+    - service_name
+    type: object
+  api.updateServiceRequestStatusRequest:
+    properties:
+      eta:
+        type: string
+      provider_organization_id:
+        type: string
+      response_notes:
+        type: string
+      status:
+        enum:
+        - accepted
+        - rejected
+        - completed
+        - cancelled
+        type: string
+    required:
+    - provider_organization_id
+    - status
+    type: object
+  gin.H:
+    additionalProperties: {}
+    type: object
+  model.Organization:
+    properties:
+      county:
+        type: integer
+      created_at:
+        type: string
+      deleted:
+        type: boolean
+      facility_code:
+        type: string
+      id:
+        type: string
+      is_verified:
+        type: boolean
+      lat:
+        type: number
+      level:
+        type: integer
+      lng:
+        type: number
+      name:
+        type: string
+      organization_type:
+        type: string
+      ownership_type:
+        type: string
+      sub_county:
+        type: string
+      supported_insurers:
+        items:
+          type: string
+        type: array
+      transport_available:
+        type: boolean
+      updated_at:
+        type: string
+      ward:
+        type: string
+    type: object
+  model.Service:
+    properties:
+      availability:
+        type: string
+      created_at:
+        type: string
+      deleted:
+        type: boolean
+      id:
+        type: string
+      notes:
+        type: string
+      organization_id:
+        type: string
+      service_name:
+        type: string
+      service_type:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  model.ServiceRequest:
+    properties:
+      created_at:
+        type: string
+      deleted:
+        type: boolean
+      eta:
+        type: string
+      id:
+        type: string
+      needed_by:
+        type: string
+      priority:
+        type: string
+      provider_organization_id:
+        type: string
+      referral_code:
+        type: string
+      referral_id:
+        type: string
+      request_details:
+        type: string
+      requesting_organization_id:
+        type: string
+      response_notes:
+        type: string
+      service_id:
+        type: string
+      status:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  model.ServiceRequestMessage:
+    properties:
+      body:
+        type: string
+      created_at:
+        type: string
+      currency:
+        type: string
+      deleted:
+        type: boolean
+      id:
+        type: string
+      message_type:
+        type: string
+      proposed_amount:
+        type: number
+      sender_organization_id:
+        type: string
+      service_request_id:
+        type: string
+      updated_at:
+        type: string
+    type: object
+  repo.ServiceProviderCandidate:
+    properties:
+      county:
+        type: integer
+      provider_facility_code:
+        type: string
+      provider_organization_id:
+        type: string
+      provider_organization_name:
+        type: string
+      service_id:
+        type: string
+      service_name:
+        type: string
+      service_type:
+        type: string
+      sub_county:
+        type: string
+      supported_insurers:
+        type: string
+    type: object
+  utils.PaginatedResponse-model_Organization:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/model.Organization'
+        type: array
+      pagination:
+        $ref: '#/definitions/utils.Pagination'
+    type: object
+  utils.PaginatedResponse-model_Service:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/model.Service'
+        type: array
+      pagination:
+        $ref: '#/definitions/utils.Pagination'
+    type: object
+  utils.PaginatedResponse-model_ServiceRequest:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/model.ServiceRequest'
+        type: array
+      pagination:
+        $ref: '#/definitions/utils.Pagination'
+    type: object
+  utils.PaginatedResponse-model_ServiceRequestMessage:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/model.ServiceRequestMessage'
+        type: array
+      pagination:
+        $ref: '#/definitions/utils.Pagination'
+    type: object
+  utils.PaginatedResponse-repo_ServiceProviderCandidate:
+    properties:
+      data:
+        items:
+          $ref: '#/definitions/repo.ServiceProviderCandidate'
+        type: array
+      pagination:
+        $ref: '#/definitions/utils.Pagination'
+    type: object
+  utils.Pagination:
+    properties:
+      pageOffset:
+        type: integer
+      pageSize:
+        type: integer
+      total:
+        type: integer
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Microservice for organizations and services.
+  title: MS Organizations API
+  version: "1.0"
+paths:
+  /organizations:
+    get:
+      parameters:
+      - default: 50
+        description: limit
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginatedResponse-model_Organization'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: List organizations
+      tags:
+      - organizations
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Organization
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/api.createOrganizationRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/model.Organization'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: Create an organization
+      tags:
+      - organizations
+  /organizations/{id}:
+    delete:
+      parameters:
+      - description: Organization ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: Delete an organization
+      tags:
+      - organizations
+    get:
+      parameters:
+      - description: Organization ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Organization'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: Get an organization
+      tags:
+      - organizations
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Organization ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Organization
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/api.updateOrganizationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Organization'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: Update an organization
+      tags:
+      - organizations
+  /organizations/{id}/service-requests/incoming:
+    get:
+      parameters:
+      - description: Organization ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - default: 50
+        description: limit
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginatedResponse-model_ServiceRequest'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: List incoming service requests
+      tags:
+      - service-requests
+  /organizations/{id}/service-requests/outgoing:
+    get:
+      parameters:
+      - description: Organization ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - default: 50
+        description: limit
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginatedResponse-model_ServiceRequest'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: List outgoing service requests
+      tags:
+      - service-requests
+  /organizations/{id}/services:
+    get:
+      parameters:
+      - description: Organization ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - default: 50
+        description: limit
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginatedResponse-model_Service'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: List services for an organization
+      tags:
+      - services
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Organization ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Service
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/api.createServiceRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/model.Service'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: Create a service for an organization
+      tags:
+      - services
+  /organizations/{id}/verification:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Organization ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Verification Review
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/api.reviewOrganizationVerificationRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Organization'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: Review organization verification
+      tags:
+      - organizations
+  /organizations/facility/{facility_code}/services:
+    get:
+      parameters:
+      - description: Facility code
+        in: path
+        name: facility_code
+        required: true
+        type: string
+      - default: 50
+        description: limit
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginatedResponse-model_Service'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: List services for a facility
+      tags:
+      - services
+  /organizations/unverified:
+    get:
+      parameters:
+      - default: 50
+        description: limit
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginatedResponse-model_Organization'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: List unverified organizations
+      tags:
+      - organizations
+  /organizations/validate/{facility_code}:
+    get:
+      parameters:
+      - description: Facility code
+        in: path
+        name: facility_code
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/api.facilityCodeValidationResponse'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      summary: Validate a facility code
+      tags:
+      - organizations
+  /service-requests:
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Service Request
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/api.createServiceRequestRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/model.ServiceRequest'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: Create a service request
+      tags:
+      - service-requests
+  /service-requests/{id}/messages:
+    get:
+      parameters:
+      - description: Service Request ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Organization ID
+        in: query
+        name: organization_id
+        required: true
+        type: string
+      - default: 50
+        description: limit
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginatedResponse-model_ServiceRequestMessage'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: List service request messages
+      tags:
+      - service-requests
+    post:
+      consumes:
+      - application/json
+      parameters:
+      - description: Service Request ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Service Request Message
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/api.createServiceRequestMessageRequest'
+      produces:
+      - application/json
+      responses:
+        "201":
+          description: Created
+          schema:
+            $ref: '#/definitions/model.ServiceRequestMessage'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: Create a service request message
+      tags:
+      - service-requests
+  /service-requests/{id}/status:
+    patch:
+      consumes:
+      - application/json
+      parameters:
+      - description: Service Request ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Status Update
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/api.updateServiceRequestStatusRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.ServiceRequest'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: Update service request status
+      tags:
+      - service-requests
+  /services:
+    get:
+      parameters:
+      - default: 50
+        description: limit
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: offset
+        in: query
+        name: offset
+        type: integer
+      - description: When true, exclude services belonging to organization_id
+        in: query
+        name: exclude_own
+        type: boolean
+      - description: Requesting organization UUID — required when exclude_own=true
+        in: query
+        name: organization_id
+        type: string
+      - description: Filter by owning organization type (e.g. 'service')
+        in: query
+        name: organization_type
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginatedResponse-model_Service'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: List services across organizations
+      tags:
+      - services
+  /services/{id}:
+    delete:
+      parameters:
+      - description: Service ID
+        in: path
+        name: id
+        required: true
+        type: string
+      responses:
+        "204":
+          description: No Content
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: Delete a service
+      tags:
+      - services
+    get:
+      parameters:
+      - description: Service ID
+        in: path
+        name: id
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Service'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: Get a service
+      tags:
+      - services
+    put:
+      consumes:
+      - application/json
+      parameters:
+      - description: Service ID
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Service
+        in: body
+        name: body
+        required: true
+        schema:
+          $ref: '#/definitions/api.updateServiceRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/model.Service'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: Update a service
+      tags:
+      - services
+  /services/provider-candidates:
+    get:
+      parameters:
+      - description: Service type
+        in: query
+        name: service_type
+        required: true
+        type: string
+      - description: County code
+        in: query
+        name: county
+        type: integer
+      - description: Sub-county name
+        in: query
+        name: sub_county
+        type: string
+      - description: Comma-separated organization IDs to exclude
+        in: query
+        name: exclude_organization_ids
+        type: string
+      - default: 50
+        description: limit
+        in: query
+        name: limit
+        type: integer
+      - default: 0
+        description: offset
+        in: query
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/utils.PaginatedResponse-repo_ServiceProviderCandidate'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/gin.H'
+        "500":
+          description: Internal Server Error
+          schema:
+            $ref: '#/definitions/gin.H'
+      security:
+      - BearerAuth: []
+      summary: Find service provider candidates
+      tags:
+      - services
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

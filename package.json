@@ -1,0 +1,30 @@
+{
+  "name": "@nrs/sdk",
+  "version": "1.0.0",
+  "description": "Generated TypeScript SDK for NRS microservices",
+  "type": "module",
+  "main": "./src/index.ts",
+  "types": "./src/index.ts",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
+  "scripts": {
+    "generate": "node generate.mjs",
+    "generate:organizations": "node generate.mjs --service organizations",
+    "generate:authentication": "node generate.mjs --service authentication",
+    "generate:notifications": "node generate.mjs --service notifications",
+    "generate:referrals": "node generate.mjs --service referrals",
+    "sync": "node sync-specs.mjs",
+    "sync:organizations": "node sync-specs.mjs --service organizations",
+    "sync:authentication": "node sync-specs.mjs --service authentication",
+    "sync:notifications": "node sync-specs.mjs --service notifications",
+    "sync:referrals": "node sync-specs.mjs --service referrals",
+    "update": "npm run sync && npm run generate"
+  },
+  "devDependencies": {
+    "swagger-typescript-api": "^13.0.3"
+  }
+}

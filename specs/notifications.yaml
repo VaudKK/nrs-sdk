@@ -1,0 +1,242 @@
+basePath: /
+definitions:
+  github_com_VaudKK_nrs-notifications_internal_models.Notification:
+    properties:
+      createdAt:
+        type: string
+      eventType:
+        type: string
+      id:
+        type: string
+      isRead:
+        type: boolean
+      payload:
+        type: object
+      referralCode:
+        type: string
+      referralId:
+        type: string
+      sourceOrganizationId:
+        type: string
+      targetFacilityCode:
+        type: string
+      targetOrganizationId:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  internal_handler.ErrorResponse:
+    properties:
+      error:
+        type: string
+      message:
+        type: string
+    type: object
+  internal_handler.NotificationListResponse:
+    properties:
+      items:
+        items:
+          $ref: '#/definitions/github_com_VaudKK_nrs-notifications_internal_models.Notification'
+        type: array
+    type: object
+  internal_handler.StatusResponse:
+    properties:
+      message:
+        type: string
+      status:
+        type: string
+    type: object
+info:
+  contact: {}
+  description: Notification service API for health checks, notification listing, read
+    acknowledgements, and SSE streams.
+  title: NRS Notifications API
+  version: "1.0"
+paths:
+  /api/v1/notifications:
+    get:
+      description: Returns notifications for the authenticated user's scoped organization,
+        optionally narrowed by facility and unread status.
+      parameters:
+      - description: Facility code to narrow organization notifications
+        in: query
+        name: facility_code
+        type: string
+      - description: Only return unread notifications
+        in: query
+        name: unread_only
+        type: boolean
+      - description: Maximum number of notifications to return
+        in: query
+        maximum: 100
+        minimum: 1
+        name: limit
+        type: integer
+      - description: Pagination offset
+        in: query
+        minimum: 0
+        name: offset
+        type: integer
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_handler.NotificationListResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_handler.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: List notifications
+      tags:
+      - notifications
+  /api/v1/notifications/{id}/read:
+    patch:
+      description: Marks a notification as read when it belongs to the authenticated
+        user's scoped organization and optional facility filter.
+      parameters:
+      - description: Notification ID
+        format: uuid
+        in: path
+        name: id
+        required: true
+        type: string
+      - description: Facility code to enforce facility-level ownership
+        in: query
+        name: facility_code
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/github_com_VaudKK_nrs-notifications_internal_models.Notification'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_handler.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_handler.ErrorResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/internal_handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Mark notification as read
+      tags:
+      - notifications
+  /api/v1/notifications/stream:
+    get:
+      description: Opens a server-sent events stream scoped to the authenticated user's
+        organization.
+      parameters:
+      - description: Organization scope override; must match the authenticated user's
+          scope
+        in: query
+        name: organization_id
+        type: string
+      produces:
+      - text/event-stream
+      responses:
+        "200":
+          description: SSE stream established
+          schema:
+            type: string
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/internal_handler.ErrorResponse'
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_handler.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Stream notifications by organization
+      tags:
+      - notifications
+  /api/v1/notifications/stream/{facilityCode}:
+    get:
+      description: Opens a server-sent events stream for the authenticated user's
+        organization while preserving the legacy facility-based route.
+      parameters:
+      - description: Facility code used for authorization on the legacy route
+        in: path
+        name: facilityCode
+        required: true
+        type: string
+      produces:
+      - text/event-stream
+      responses:
+        "200":
+          description: SSE stream established
+          schema:
+            type: string
+        "401":
+          description: Unauthorized
+          schema:
+            $ref: '#/definitions/internal_handler.ErrorResponse'
+        "403":
+          description: Forbidden
+          schema:
+            $ref: '#/definitions/internal_handler.ErrorResponse'
+      security:
+      - BearerAuth: []
+      summary: Stream notifications using facility route
+      tags:
+      - notifications
+  /healthz:
+    get:
+      description: Returns a lightweight liveness response.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_handler.StatusResponse'
+      summary: Health check
+      tags:
+      - health
+  /readyz:
+    get:
+      description: Returns readiness status based on database connectivity.
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/internal_handler.StatusResponse'
+        "503":
+          description: Service Unavailable
+          schema:
+            $ref: '#/definitions/internal_handler.StatusResponse'
+      summary: Readiness check
+      tags:
+      - health
+schemes:
+- http
+- https
+securityDefinitions:
+  BearerAuth:
+    description: Provide a bearer token in the format `Bearer <token>`.
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"

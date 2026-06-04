@@ -1,0 +1,413 @@
+basePath: /api/v1/auth
+definitions:
+  dto.AcceptInviteResponse:
+    properties:
+      email:
+        type: string
+      invite: {}
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  dto.AttachRoleResponse:
+    properties:
+      message:
+        type: string
+      success:
+        type: boolean
+    type: object
+  dto.AttributeTypeSwagger:
+    properties:
+      name:
+        type: string
+      value:
+        type: string
+    type: object
+  dto.CheckEmailResponse:
+    properties:
+      paginationToken:
+        type: string
+      resultMetadata:
+        $ref: '#/definitions/dto.MetadataSwagger'
+      users:
+        items:
+          $ref: '#/definitions/dto.CheckEmailUserDTO'
+        type: array
+    type: object
+  dto.CheckEmailUserDTO:
+    properties:
+      attributes:
+        items:
+          $ref: '#/definitions/dto.AttributeTypeSwagger'
+        type: array
+      enabled:
+        type: boolean
+      mfaOptions:
+        items:
+          $ref: '#/definitions/dto.MFAOptionTypeSwagger'
+        type: array
+      userCreateDate:
+        type: string
+      userLastModifiedDate:
+        type: string
+      userStatus:
+        type: string
+      username:
+        type: string
+    type: object
+  dto.CreateInviteRequest:
+    properties:
+      expiresAt:
+        type: string
+      organizationId:
+        maxLength: 100
+        minLength: 1
+        type: string
+      organizationName:
+        maxLength: 255
+        minLength: 1
+        type: string
+      roleName:
+        maxLength: 100
+        minLength: 3
+        type: string
+      targetEmail:
+        type: string
+    required:
+    - organizationId
+    - organizationName
+    - roleName
+    - targetEmail
+    type: object
+  dto.InviteResponse:
+    properties:
+      accepted:
+        type: boolean
+      createdAt:
+        type: string
+      expiresAt:
+        type: string
+      id:
+        type: string
+      organizationId:
+        type: string
+      organizationName:
+        type: string
+      roleName:
+        type: string
+      sent:
+        type: boolean
+      targetEmail:
+        type: string
+      updatedAt:
+        type: string
+    type: object
+  dto.MFAOptionTypeSwagger:
+    properties:
+      attributeName:
+        type: string
+      deliveryMedium:
+        type: string
+    type: object
+  dto.MetadataSwagger:
+    type: object
+  dto.UserOrganizationMappingResponse:
+    properties:
+      active:
+        type: boolean
+      createdAt:
+        type: string
+      id:
+        type: string
+      organizationId:
+        type: string
+      organizationName:
+        type: string
+      organizationType:
+        type: string
+      roleName:
+        type: string
+      updatedAt:
+        type: string
+      userEmail:
+        type: string
+    type: object
+host: localhost:8080
+info:
+  contact: {}
+  description: Handles authentication utilities
+  title: nrs-authentication
+  version: "1.0"
+paths:
+  /check-email:
+    get:
+      consumes:
+      - application/json
+      description: Fetches a user from Cognito by email. Primarily for testing purposes.
+      parameters:
+      - description: User email
+        in: query
+        name: email
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.CheckEmailResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+      summary: Get user by email
+      tags:
+      - users
+  /invites/{inviteId}/accept:
+    get:
+      consumes:
+      - application/json
+      description: Marks an invite as accepted.
+      parameters:
+      - description: Invite ID
+        in: path
+        name: inviteId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AcceptInviteResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.AcceptInviteResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.AcceptInviteResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.AcceptInviteResponse'
+        "410":
+          description: Gone
+          schema:
+            $ref: '#/definitions/dto.AcceptInviteResponse'
+      summary: Accept invite
+      tags:
+      - invites
+  /invites/{inviteId}/attach-role:
+    post:
+      consumes:
+      - application/json
+      description: Attaches the invited role after the invite is accepted.
+      parameters:
+      - description: Invite ID
+        in: path
+        name: inviteId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.AttachRoleResponse'
+        "400":
+          description: Bad Request
+          schema:
+            $ref: '#/definitions/dto.AttachRoleResponse'
+        "404":
+          description: Not Found
+          schema:
+            $ref: '#/definitions/dto.AttachRoleResponse'
+        "409":
+          description: Conflict
+          schema:
+            $ref: '#/definitions/dto.AttachRoleResponse'
+      summary: Attach role from invite
+      tags:
+      - invites
+  /me/invites:
+    post:
+      consumes:
+      - application/json
+      description: Creates an invite, sends the email, and stores invite metadata.
+      parameters:
+      - description: Bearer token
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Create invite request
+        in: body
+        name: request
+        required: true
+        schema:
+          $ref: '#/definitions/dto.CreateInviteRequest'
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            $ref: '#/definitions/dto.InviteResponse'
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: Invite a user by email
+      tags:
+      - invites
+  /me/invites/pending:
+    get:
+      consumes:
+      - application/json
+      description: Returns all invites that have not been accepted.
+      parameters:
+      - description: Bearer token
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Organization ID
+        in: query
+        name: organizationId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.InviteResponse'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: List pending invites
+      tags:
+      - invites
+  /me/organizations:
+    get:
+      consumes:
+      - application/json
+      description: Returns the organizations the authenticated user belongs to.
+      parameters:
+      - description: Bearer token
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.UserOrganizationMappingResponse'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: List authenticated user's organizations
+      tags:
+      - organizations
+  /me/organizations/members:
+    get:
+      consumes:
+      - application/json
+      description: Returns the members of an organization for authorized admin roles.
+      parameters:
+      - description: Bearer token
+        in: header
+        name: Authorization
+        required: true
+        type: string
+      - description: Organization ID
+        in: query
+        name: organizationId
+        required: true
+        type: string
+      produces:
+      - application/json
+      responses:
+        "200":
+          description: OK
+          schema:
+            items:
+              $ref: '#/definitions/dto.UserOrganizationMappingResponse'
+            type: array
+        "400":
+          description: Bad Request
+          schema:
+            additionalProperties: true
+            type: object
+        "401":
+          description: Unauthorized
+          schema:
+            additionalProperties: true
+            type: object
+        "403":
+          description: Forbidden
+          schema:
+            additionalProperties: true
+            type: object
+      security:
+      - BearerAuth: []
+      summary: List organization members
+      tags:
+      - organizations
+securityDefinitions:
+  BearerAuth:
+    in: header
+    name: Authorization
+    type: apiKey
+swagger: "2.0"
