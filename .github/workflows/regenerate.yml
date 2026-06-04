@@ -54,8 +54,8 @@ jobs:
           github-token: ${{ secrets.SDK_DISPATCH_TOKEN }}
           script: |
             const services = [
-              { name: 'organizations', repo: 'VaudKK/ms-organizations' },
-              { name: 'authentication', repo: 'VaudKK/ms-authentication' },
+              { name: 'organizations', repo: 'VaudKK/nrs-organizations' },
+              { name: 'authentication', repo: 'VaudKK/nrs-authentication' },
               { name: 'notifications',  repo: 'VaudKK/nrs-notifications' },
               { name: 'referrals',      repo: 'VaudKK/nrs-referrals' },
             ]

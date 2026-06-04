@@ -26,7 +26,7 @@ jobs:
           script: |
             await github.rest.repos.createDispatchEvent({
               owner: 'VaudKK',
-              repo: 'ms-sdk',
+              repo: 'nrs-sdk',
               event_type: 'spec-updated',
               client_payload: {
                 service: 'organizations',        // CHANGE THIS per service
